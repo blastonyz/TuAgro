@@ -45,7 +45,7 @@
 }
 
 .productTitle {
-    font-family: "Chelsea-Market";
+    font-family: var(--font-display);
     color: var(--green);
     font-size: 20px;
 }

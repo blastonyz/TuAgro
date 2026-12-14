@@ -48,17 +48,15 @@
 
 .usSectionTitle{
     text-align: center;
-    font-family: 'Chelsea-Market';
+    font-family: var(--font-display);
     color: var(--green);
     font-size: 2rem;
-    text-shadow: 2px 2px var(--yellow);
     margin: 0 auto ;
 }
 
 
- p {
+.usMain p {
     max-width: 600px;
-    font-family: 'Times New Roman', Times, serif;
     font-weight: 500;
     font-size: larger;
 }
@@ -66,12 +64,12 @@
 .usTitles{
     display: flex;
     flex-direction: row;
-    font-family: 'Chelsea-Market';
+    font-family: var(--font-display);
     color: var(--green);
     align-items: center;
 }
 
-h3 {
+.usMain h3 {
     font-size: 1.5rem;
     padding-left: 25px;
 }

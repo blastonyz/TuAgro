@@ -177,7 +177,7 @@
   font-size: 2rem;
   font-weight: 700;
   color: var(--green);
-  font-family: 'Chelsea-Market';
+  font-family: var(--font-display);
 }
 
 .productSubtitle {
@@ -270,9 +270,10 @@
 }
 
 .addText {
-    font-family: 'Chelsea-Market';
+    font-family: var(--font-display);
     font-size: 2rem;
-    color: var(--yellow);
+    color: var(--cream);
+    background-color: rgba(8, 26, 17, 0.85);
     backdrop-filter: blur(3px);
     padding: 10px;
     border-radius: 15px;

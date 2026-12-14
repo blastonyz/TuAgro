@@ -46,19 +46,26 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 5;
-  background-color: rgba(255, 255, 255, 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background-color: var(--cream);
   border-radius: 50%;
-  border: solid 3px var(--green);
-  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--green-950);
   cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
 }
 
-.mainSlider:hover .sliderButton {
+.mainSlider:hover .sliderButton,
+.sliderButton:focus-visible {
   opacity: 1;
-  background-color: none;
-  border-radius: 50%;
+}
+
+.sliderButton:hover {
+  background-color: #fff;
 }
 
 .Left {
@@ -70,8 +77,9 @@
 }
 
 .btnText {
-  font-size: 1.5rem;
-  color: var(--green);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--green-950);
   font-weight: 600;
 }
 

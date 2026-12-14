@@ -1,4 +1,21 @@
 :root{
+    /* Paleta del rediseño (SPECS-FRONT.md, A. Guía visual) */
+    --green-950: #081a11; /* navbar, hero, footer */
+    --green-900: #102d1f; /* tarjetas y bloques oscuros */
+    --green-600: #2a7f16; /* botón primario */
+    --green-400: #6ccf2b; /* acento: subrayado activo, badge, íconos */
+    --cream: #f3eee2;     /* fondo claro y texto sobre oscuro */
+    --ink: #101c15;       /* texto sobre crema */
+
+    --font-display: var(--font-dm-serif, Georgia, 'Times New Roman', serif);
+    --font-sans: var(--font-inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif);
+
+    --radius-card: 16px;
+    --radius-pill: 999px;
+    --nav-height: 76px;
+
+    /* Paleta anterior: se mantiene para pantallas que todavía la usan (admin, carrito, formularios).
+       El amarillo ya no se usa en títulos ni chips. */
     --yellow: #F7CC0F;
     --green2:  #04B404;
     --green: #107c10;
@@ -7,4 +24,10 @@
     --gray: #7c7c7b;
     --white: #FFFFFF;
     --olive:  rgba(182, 215, 48, 0.35);
+}
+
+@media (max-width: 919px) {
+    :root {
+        --nav-height: 68px;
+    }
 }

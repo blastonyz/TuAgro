@@ -1,0 +1,168 @@
+@import '../../../colors.css';
+
+.lines {
+  width: 100%;
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+.linesInner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 120px) clamp(16px, 5vw, 80px);
+}
+
+.linesHead {
+  max-width: 720px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.linesEyebrow {
+  /* green-600 sobre crema da 4,3:1: para texto chico se usa green-900 */
+  color: var(--green-900);
+  margin-bottom: 14px;
+}
+
+.linesTitle {
+  font-size: clamp(32px, 2.4vw + 1.2rem, 51px);
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+/* 4 columnas; 2 en tablet y mobile */
+.linesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+  list-style: none;
+}
+
+.lineCard {
+  min-width: 0;
+  border-radius: var(--radius-card);
+}
+
+.lineCard--dark {
+  background-color: var(--green-900);
+  color: var(--cream);
+}
+
+.lineCard--cream {
+  background-color: var(--cream);
+  color: var(--ink);
+  border: 1px solid rgba(16, 28, 21, 0.18);
+}
+
+.lineLink {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  border-radius: inherit;
+}
+
+.lineMedia {
+  display: block;
+  padding: clamp(12px, 2vw, 28px) clamp(12px, 2vw, 28px) 0;
+}
+
+.lineImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+/* Grabado en crema: el blanco del dibujo se funde con el fondo */
+.lineCard--cream .lineImg {
+  mix-blend-mode: multiply;
+}
+
+/* Grabado sobre oscuro: se invierte para que el trazo quede claro */
+.lineCard--dark .lineImg {
+  filter: invert(1);
+  mix-blend-mode: screen;
+  opacity: 0.92;
+}
+
+.lineBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  padding: clamp(14px, 2vw, 28px);
+}
+
+.lineTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(20px, 1.2vw + 12px, 32px);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.lineText {
+  font-size: clamp(14px, 0.3vw + 13px, 16px);
+  line-height: 1.45;
+}
+
+.lineCard--dark .lineText {
+  color: rgba(243, 238, 226, 0.86);
+}
+
+.lineCard--cream .lineText {
+  color: rgba(16, 28, 21, 0.8);
+}
+
+.lineCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.lineCard--dark .lineCta {
+  color: var(--green-400);
+}
+
+.lineCard--cream .lineCta {
+  color: var(--green-900);
+}
+
+.lineCard--cream .lineCta svg {
+  color: var(--green-600);
+}
+
+.lineCta svg {
+  transition: transform 0.2s ease;
+}
+
+.lineLink:hover .lineImg {
+  transform: scale(1.04);
+}
+
+.lineLink:hover .lineCta svg {
+  transform: translateX(4px);
+}
+
+.lineLink:focus-visible {
+  outline-offset: 4px;
+}
+
+@media (max-width: 1023px) {
+  .linesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .lineCta {
+    font-size: 14px;
+  }
+}

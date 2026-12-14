@@ -20,7 +20,7 @@
     text-decoration: none;
     font-weight: 700;
     color: black;
-    font-family: 'Chelsea-Market';
+    font-family: var(--font-display);
     text-shadow: 2px 2px white;
 }
 

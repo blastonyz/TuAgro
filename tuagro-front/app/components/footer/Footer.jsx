@@ -1,72 +1,90 @@
+import Link from 'next/link'
 import './footer.css'
-import { colors } from '../ui/colors'
-import Fb from '../ui/icons/Fb'
-import Insta from '../ui/icons/Insta'
-import Whats from '../ui/icons/Whats'
-import PhoneIcon from '../ui/icons/Phone'
-import MailIcon from '../ui/icons/MailIcon'
-
+import { links, contact } from '../links/links'
+import {
+  InstagramLineIcon,
+  MailLineIcon,
+  PhoneLineIcon,
+  WhatsappIcon,
+} from '../ui/icons/LineIcons'
 
 const Footer = () => {
+  const year = new Date().getFullYear()
+
   return (
     <footer className="mainFooter">
-      <div className='filter'></div>
-      <div className='footerSection'>
-        <div className='logoSection'>
-          <img src="/logo-tu-agro-blanco.webp" alt="logo de tu agro blanco" className='logoImage' />
-          <div className='iconsSection'>
-            <Fb color={colors.green} />
+      <div className="footerInner">
+        <div className="footerBrand">
+          <img
+            src="/logo-tu-agro-blanco.webp"
+            alt="TuAgro Servicios e Insumos"
+            width={190}
+            height={60}
+            className="footerLogo"
+          />
+          <p className="footerTagline">
+            Insumos y servicios para el agro. Consultanos por WhatsApp y te ayudamos a elegir.
+          </p>
+          <div className="footerSocials">
             <a
-              href={'https://www.instagram.com/tuagro.com.ar?igsh=bHM3dDl3dGhucTQ4'}
+              href={contact.instagramHref}
               target="_blank"
               rel="noopener noreferrer"
+              className="footerSocial"
+              aria-label="Instagram de TuAgro (se abre en una pestaña nueva)"
             >
-              <Insta color={colors.green} />
+              <InstagramLineIcon size={20} />
             </a>
-
             <a
-              href="https://wa.me/5493875800070"
+              href={contact.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
+              className="footerSocial"
+              aria-label="WhatsApp de TuAgro (se abre en una pestaña nueva)"
             >
-              <Whats color={colors.green} />
+              <WhatsappIcon size={20} />
             </a>
           </div>
         </div>
 
-        <div className='contactSection'>
+        <nav className="footerCol" aria-labelledby="footer-nav-title">
+          <h2 id="footer-nav-title" className="footerTitle">Navegación</h2>
+          <ul className="footerList">
+            {links.map((link) => (
+              <li key={link.label}>
+                <Link href={link.href} className="footerLink">{link.label}</Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/auth" className="footerLink">Mi cuenta</Link>
+            </li>
+          </ul>
+        </nav>
 
-          <h2 className='contactsFootTitle'> Contacto</h2>
-
-
-          <div className='contactDetails'>
-            <div className='contactPhoneFoot'>
-              <a href={'/contacto.vcf'} download className='contactPhone'>
-                <PhoneIcon className={'phoneIcon'} color={colors.yellow} size={'clamp(18px, 4vw, 24px)'} />
-                <h2 className='contactsFoot'>3875800070</h2>
+        <div className="footerCol">
+          <h2 className="footerTitle">Contacto</h2>
+          <ul className="footerList">
+            <li>
+              <a href={contact.phoneHref} className="footerLink footerContact">
+                <PhoneLineIcon size={18} />
+                {contact.phoneDisplay}
               </a>
-            </div>
-            <div className='mailIconFoot'>
-              <MailIcon color={colors.yellow}
-                size={'26px'}
-              />
-              <h2 className='contactsFoot'>
-                jorgemoreno@tuagro.com.ar
-              </h2>
-            </div>
-            <div className='mailIconFoot'>
-              <MailIcon color={colors.yellow}
-                size={'26px'}
-              />  <h2 className='contactsFoot '>info@tuagro.com.ar</h2>
-            </div>
-          </div>
-
-
-
+            </li>
+            {contact.mails.map((mail) => (
+              <li key={mail}>
+                <a href={`mailto:${mail}`} className="footerLink footerContact">
+                  <MailLineIcon size={18} />
+                  <span className="footerMail">{mail}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-
       </div>
 
+      <div className="footerBottom">
+        <p>© {year} TuAgro. Todos los derechos reservados.</p>
+      </div>
     </footer>
   )
 }
