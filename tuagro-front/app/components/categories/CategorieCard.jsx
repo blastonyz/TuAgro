@@ -6,7 +6,7 @@ import { ArrowLeftIcon, ArrowRightIcon } from '../ui/icons/LineIcons'
 
 // Carrusel con scroll-snap nativo: 4 visibles en desktop, 2 en mobile (ver fourth.css)
 const CategorieCard = () => {
-  const { loading, categories } = useCategoriesContext();
+  const { loading, categories, error, retry } = useCategoriesContext();
   const trackRef = useRef(null)
   const [atStart, setAtStart] = useState(true)
   const [atEnd, setAtEnd] = useState(true)
@@ -50,8 +50,17 @@ const CategorieCard = () => {
     );
   }
 
+  if (error) {
+    return (
+      <div className="featuredEmpty" role="alert">
+        <p>{error}</p>
+        <button type="button" className="btn btnSecondary" onClick={retry}>Reintentar</button>
+      </div>
+    )
+  }
+
   if (list.length === 0) {
-    return <p className="featuredEmpty">No pudimos cargar las categorías. Mirá el catálogo completo.</p>
+    return <p className="featuredEmpty">Todavía no hay categorías cargadas.</p>
   }
 
   return (
