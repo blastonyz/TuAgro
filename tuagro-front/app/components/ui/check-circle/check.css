@@ -1,18 +1,17 @@
 @import '../../../colors.css';
 
 .checkContainer{
-    width: 35px;
-    height: 35px;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    background: linear-gradient(45deg, var(--yellow), rgb(251, 255, 0), yellow);
+    background-color: var(--green-950);
     display: flex;
     justify-content: center;
     align-items: center;
-    border: var(--soft-green) 2px solid;
-    box-shadow: var(--soft-green) 0px 0px 5px 5px
 }
 
+/* El SVG trae fill="black" como atributo; CSS lo pisa */
 .checkIcon{
-    border-radius: 50%;
-  ;
+    fill: var(--green-400);
 }

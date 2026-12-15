@@ -1,9 +1,12 @@
 'use client'
-import { useState, useEffect, useLayoutEffect } from "react"
+import { useState, useEffect, useLayoutEffect, useMemo } from "react"
 import ProductsCards from "./ProductsCards"
-import './category.products.css'
-import SectionTitle from "../ui/title/SectionTitle"
+import ProductFilter from "./ProductFilter"
 import SearchBar from "../search/SearchBar"
+import './category.products.css'
+
+const norm = (text = '') =>
+    text.toString().normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 const CategoryProducts = ({ category }) => {
 
@@ -12,61 +15,69 @@ const CategoryProducts = ({ category }) => {
     }, [category]);
 
     const [allProducts, setAllProducts] = useState([])
-    const [productsFiltered, setProductsFiltered] = useState([])
+    const [term, setTerm] = useState('')
+    const [brand, setBrand] = useState('')
+    const [status, setStatus] = useState('loading')
 
     useEffect(() => {
-
         const fetchCategoryProducts = async () => {
-
-            const endpoint = (category === "all") ?
-                "/api/products"
-                :
-                `/api/products/${category}`
-            console.log('endpo: ', endpoint);
-
+            setStatus('loading')
+            setTerm('')
+            setBrand('')
+            const endpoint = (category === "all") ? "/api/products" : `/api/products/${category}`
             try {
                 const response = await fetch(endpoint, { cache: "no-store" });
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
                 const data = await response.json();
-                console.log('context fetch data:', data);
-                setAllProducts(data)
-                setProductsFiltered(data)
+                setAllProducts(Array.isArray(data) ? data : [])
+                setStatus('ready')
             } catch (error) {
-                console.error("Error fetching categories:", error);
+                console.warn("No se pudieron cargar los productos:", error.message);
+                setStatus('error')
             }
         }
         fetchCategoryProducts()
-
     }, [category])
 
-    const handleSearch = (term) => {
-    if (!term) {
-      setProductsFiltered(allProducts)
-      return
-    }
-
-    const filtered = allProducts.filter(product =>
-      product.title.toLowerCase().includes(term.toLowerCase()) ||
-      product.brand.toLowerCase().includes(term.toLowerCase()) ||
-      product.category.toLowerCase().includes(term.toLowerCase())
+    const brands = useMemo(
+        () => [...new Set(allProducts.map((p) => p.brand).filter(Boolean))].sort(),
+        [allProducts]
     )
 
-    setProductsFiltered(filtered)
-  }
+    const filtered = useMemo(() => {
+        const q = norm(term.trim())
+        return allProducts.filter((p) =>
+            (!brand || p.brand === brand) &&
+            (!q || [p.title, p.brand, p.category].some((field) => norm(field).includes(q)))
+        )
+    }, [allProducts, term, brand])
 
+    const isAll = category === 'all'
+    const title = isAll ? 'Productos' : decodeURIComponent(category)
 
     return (
         <div className="mainProducts">
+            <header className="catHead">
+                <img src="/redesign/paisaje-categoria.png" alt="" aria-hidden="true" className="catScene catSceneLeft" />
+                <img src="/redesign/paisaje-categoria.png" alt="" aria-hidden="true" className="catScene catSceneRight" />
+                <p className="eyebrow catEyebrow">{isAll ? 'Catálogo' : 'Categoría'}</p>
+                <h1 className="catTitle">{title}</h1>
+            </header>
 
-            <SectionTitle
-                text={category !== "all" ? productsFiltered[0]?.category : 'Productos'}
-                size={26}
-            />
+            <div className="catTools">
+                <SearchBar onSearch={setTerm} />
+                <ProductFilter brands={brands} value={brand} onChange={setBrand} />
+            </div>
 
-            <SearchBar onSearch={handleSearch}/>
-            <ProductsCards products={productsFiltered} />
+            {status === 'ready' && (
+                <p className="catCount" aria-live="polite">
+                    {filtered.length} {filtered.length === 1 ? 'producto' : 'productos'}
+                </p>
+            )}
+
+            <ProductsCards products={filtered} status={status} />
         </div>
     )
 }

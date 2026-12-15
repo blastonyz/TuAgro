@@ -1,5 +1,7 @@
 .loginMain{
-    height: max-content;
+    min-height: 672px;
+    height: auto;
+    align-items: stretch;
     display: flex;
     flex-direction:row;
     background-color: var(--olive);
@@ -18,19 +20,23 @@
 
 .recoverLink{
     text-decoration: none;
-    font-weight: 700;
-    color: black;
-    font-family: 'Chelsea-Market';
-    text-shadow: 2px 2px white;
+    margin-top: 6px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--green-400);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .googleButton{
-    width:140px;
-    height: 50px;
-    border-radius: 20px;
-    margin: 20px 0px;
+    width: 150px;
+    height: 48px;
+    border-radius: var(--radius-pill);
+    margin: 18px 0 8px;
     border: none;
-    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.708);
+    background: #fbf8f0;
+    cursor: pointer;
+    transition: transform 0.2s ease;
 }
 
 .googleButton:hover{
@@ -38,9 +44,9 @@
 }
 
 .googleButtonImg{
-    margin-top: 2px;
-    width: 130px;
-    height: 44px;
+    width: 120px;
+    height: 40px;
+    object-fit: contain;
     border-radius: 7px;
 }
 
@@ -50,5 +56,65 @@
     }
     .loginContainer{
         padding-top: 25px;
+    }
+}
+.registerLink{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(243, 238, 226, 0.2);
+    width: 100%;
+}
+
+.registerText{
+    color: var(--cream);
+    font-size: 15px;
+}
+
+/* "Registrate": botón blanco, más chico, para que contraste con el fondo verde */
+.formContainer .registerLink .formButton,
+.modalSection .formContainer .registerLink .formButton{
+    width: auto;
+    min-height: 40px;
+    margin-top: 12px;
+    padding: 8px 28px;
+    background-color: #fff;
+    border-color: #fff;
+}
+
+.formContainer .registerLink .formButton:hover:not(:disabled){
+    background-color: var(--cream);
+}
+
+.registerLink .textButton{
+    color: var(--green-900);
+    font-weight: 700;
+    font-size: 15px;
+}
+
+/* Botón de Google: mismo ancho que "Iniciar sesión" */
+.formContainer .googleButton{
+    width: min(280px, 100%);
+}
+
+.modalSection .formContainer .googleButton{
+    width: min(460px, 100%);
+}
+
+.googleButton:hover{
+    transform: none;
+    background: #fff;
+}
+
+@media (max-width: 720px){
+    .loginMain{
+        min-height: 0;
+    }
+    .loginContainer{
+        width: 100%;
+        margin: 0;
+        padding: 20px 12px 28px;
     }
 }

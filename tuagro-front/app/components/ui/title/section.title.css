@@ -1,18 +1,37 @@
 @import '../../../colors.css';
 
-.titleContainer{
-    width:max-content;
-    padding: 15px;
-    background-color:var(--yellow);
+/* Título de página: serif grande, centrado, con una regla verde corta debajo */
+.titleContainer {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    padding: clamp(8px, 2vw, 20px) 0 clamp(8px, 1.5vw, 16px);
     text-align: center;
-    border-radius:25px;
-    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.4);
-   
 }
 
-.sectionTitle{
-    color: black;
-    background-color:var(--yellow);
-    font-family: 'Chelsea-Market';
+.titleContainer::after {
+    content: '';
+    width: 64px;
+    height: 3px;
+    margin-top: 14px;
+    border-radius: 3px;
+    background-color: var(--green-600);
+}
+
+.sectionTitle {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(34px, 2.6vw + 1.2rem, 56px);
+    line-height: 1.05;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+/* Variante clara, para títulos sobre la tarjeta verde de los formularios */
+.titleContainer .sectionTitle.sectionTitleLight {
+    color: #fff;
+    font-size: clamp(24px, 1vw + 1.1rem, 30px);
 }

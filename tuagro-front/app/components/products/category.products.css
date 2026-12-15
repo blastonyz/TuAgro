@@ -1,9 +1,204 @@
-.mainProducts{
-    margin-top: 25px;
+@import '../../colors.css';
+
+.mainProducts {
+    width: 100%;
+    min-height: 70vh;
     display: flex;
     flex-direction: column;
-    height: max-content;
     align-items: center;
-    padding: 20px;
+    padding: 0 clamp(16px, 4vw, 64px) clamp(56px, 8vw, 112px);
+    background-color: var(--cream);
+}
+
+/* Cabecera: paisaje grabado a los lados del título (solo desde 721 px) */
+.catHead {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    padding: clamp(36px, 5vw, 64px) 0 clamp(20px, 3vw, 36px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    isolation: isolate;
+}
+
+.catScene {
+    display: none;
+    position: absolute;
+    top: 50%;
+    width: min(42%, 620px);
+    height: auto;
+    z-index: -1;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    opacity: 0.9;
+}
+
+.catSceneLeft {
+    left: 0;
+    transform: translateY(-46%);
+    -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent);
+    mask-image: linear-gradient(90deg, #000 55%, transparent);
+}
+
+.catSceneRight {
+    right: 0;
+    transform: translateY(-46%) scaleX(-1);
+    -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent);
+    mask-image: linear-gradient(90deg, #000 55%, transparent);
+}
+
+.catEyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--green-900);
+    font-weight: 700;
+}
+
+.catEyebrow::before,
+.catEyebrow::after {
+    content: '';
+    width: clamp(28px, 4vw, 60px);
+    height: 2px;
+    background-color: var(--green-600);
+}
+
+.catTitle {
+    margin-top: 6px;
+    font-size: clamp(40px, 3.6vw + 1.4rem, 76px);
+    line-height: 1.02;
+    color: var(--ink);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 16px var(--cream), 0 0 32px var(--cream);
+}
+
+/* Búsqueda + filtro */
+.catTools {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    width: 100%;
+    max-width: 1000px;
+    margin-top: 8px;
+}
+
+.catCount {
+    margin-top: 22px;
+    font-size: 15px;
+    color: rgba(16, 28, 21, 0.75);
+}
+
+.productFilter {
+    position: relative;
+}
+
+.filterButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 0 22px;
+    border: 1px solid rgba(16, 28, 21, 0.14);
+    border-radius: var(--radius-pill);
+    background-color: #fbf8f0;
+    box-shadow: 0 8px 22px rgba(16, 28, 21, 0.1);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filterButton.isActive {
+    background-color: var(--green-900);
+    color: var(--cream);
+}
+
+.filterButton[aria-expanded="true"] svg:last-child {
+    transform: rotate(180deg);
+}
+
+.filterPanel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 10;
+    min-width: 220px;
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 12px;
+    background-color: #fbf8f0;
+    border: 1px solid rgba(16, 28, 21, 0.14);
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(16, 28, 21, 0.2);
+}
+
+.filterLabel {
+    padding: 4px 10px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-900);
+}
+
+.filterList {
+    list-style: none;
+}
+
+.filterOption {
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.filterOption:hover {
+    background-color: rgba(16, 45, 31, 0.08);
+}
+
+.filterOption.isSelected {
+    background-color: var(--green-900);
+    color: var(--cream);
+}
+
+@media (min-width: 721px) {
+    .catScene {
+        display: block;
+    }
+}
+
+/* Mobile simple: sin paisaje, filtro a todo el ancho */
+@media (max-width: 592px) {
+    .catTools {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .searchBar {
+        max-width: none;
+    }
+
+    .filterButton {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .filterPanel {
+        left: 0;
+        right: 0;
+    }
 }

@@ -1,82 +1,82 @@
 'use client'
 import './styles/second.css'
-import Image from 'next/image'
-import CheckCircle from '../ui/check-circle/CheckCircle'
-import SectionTitle from '../ui/title/SectionTitle'
-import  {motion, useScroll, useTransform,useSpring} from 'motion/react';
-import { useRef } from 'react';
-
+import Link from 'next/link'
+import { motion, useReducedMotion } from 'motion/react'
+import { BagIcon, HeadsetIcon, GlobeIcon, TruckIcon } from '../ui/icons/LineIcons'
 
 const SecondSection = () => {
+  const reduceMotion = useReducedMotion()
 
-  const sectionRef= useRef(null)
-  const {scrollY} = useScroll({
-    target:sectionRef,
-    offset: ["start end", "end start"]
-  })
-
-  const x = useTransform(scrollY, [0,  1], [-100, 0]);
-  const opacity = useTransform(scrollY, [0,  1], [0, 1]);
-  const smoothX = useSpring(x, { stiffness: 100, damping: 50 });
-
-  const x2 = useTransform(scrollY, [0.4, 1], [100, 0]); 
-  const scale = useTransform(scrollY, [0.4, 1], [0.9, 1]);
-  const opacityText = useTransform(scrollY, [0.4, 1], [0.5, 1]); 
-  
-  const smoothX2 = useSpring(x2, { stiffness: 100, damping: 50 });
-  const smoothScale = useSpring(scale, { stiffness: 100, damping: 50 });
-  const smoothOpacityText = useSpring(opacityText, { stiffness: 100, damping: 50 });
-  
-   
+  const reveal = (delay = 0) => (
+    reduceMotion
+      ? {}
+      : {
+        initial: { opacity: 0, y: 24 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, margin: '-60px' },
+        transition: { duration: 0.5, ease: 'easeOut', delay },
+      }
+  )
 
   return (
-    <motion.div ref={sectionRef} layout='position' >
-    <div className="secondMain">
-     
-      <motion.div 
-      layout='position'
-      style={{ opacity, x: smoothX,position:'relative'}} 
-      className='imagesContainer'>
-        <div className='circle'>
-          <div className='textBox'>
-          </div>
+    <section id='servicios' className='services' aria-labelledby='services-title'>
+      <div className='servicesInner'>
+        <motion.div className='servicesMedia' aria-hidden='true' {...reveal(0)}>
+          <img
+            src='/redesign/cat-servicios.webp'
+            alt=''
+            width={1080}
+            height={565}
+            loading='lazy'
+            decoding='async'
+            className='servicesImg'
+          />
+        </motion.div>
+
+        <div className='servicesText'>
+          <p className='eyebrow servicesEyebrow'>Servicios</p>
+          <h2 id='services-title' className='servicesTitle'>Te acompañamos en cada campaña</h2>
+
+          <ul className='servicesList'>
+            <motion.li className='servicesItem' {...reveal(0.05)}>
+              <span className='servicesIcon servicesIcon--bag'><BagIcon size={26} /></span>
+              <div>
+                <h3 className='servicesItemTitle'>Venta de insumos</h3>
+                <p className='servicesItemText'>Agroquímicos, fertilizantes y bioestimulantes para tu producción.</p>
+              </div>
+            </motion.li>
+
+            <motion.li className='servicesItem' {...reveal(0.1)}>
+              <span className='servicesIcon servicesIcon--headset'><HeadsetIcon size={26} /></span>
+              <div>
+                {/* A confirmar con el cliente: "Asesoramiento técnico sin costo" ya está en el sitio; confirmar que sigue vigente */}
+                <h3 className='servicesItemTitle'>Asesoramiento técnico sin costo</h3>
+                <p className='servicesItemText'>Te ayudamos a elegir el producto para cada cultivo y cada etapa.</p>
+              </div>
+            </motion.li>
+
+            <motion.li className='servicesItem' {...reveal(0.15)}>
+              <span className='servicesIcon servicesIcon--globe'><GlobeIcon size={26} /></span>
+              <div>
+                <h3 className='servicesItemTitle'>Gestión de comercio exterior</h3>
+                <p className='servicesItemText'>Compra y venta de insumos y granos, con la gestión de comercio exterior.</p>
+              </div>
+            </motion.li>
+
+            <motion.li className='servicesItem' {...reveal(0.2)}>
+              <span className='servicesIcon servicesIcon--truck'><TruckIcon size={26} /></span>
+              <div>
+                {/* A confirmar con el cliente: "Entrega y logística regional": si entrega, y en qué zonas */}
+                <h3 className='servicesItemTitle'>Entrega y logística regional</h3>
+                <p className='servicesItemText'>Coordinamos la entrega de tu pedido.</p>
+              </div>
+            </motion.li>
+          </ul>
+
+          <Link href='/contacto' className='btn btnSecondaryDark servicesCta'>Contactanos</Link>
         </div>
-        <div className='img2section'>
-         <Image src={'/tractor.jpeg'} fill alt='fotografia de agricutor en su siembra' style={{borderRadius: '25% 10%'}}/>
-         
-        </div>
-      </motion.div>
-
-      <motion.div 
-      layout='position'
-      style={{ x: smoothX2, opacity: smoothOpacityText, scale: smoothScale,position:'relative' }} 
-      className='textsMain'>
-        <motion.div className='mainTitleContainer' 
-        layout='position'
-        style={{ x: smoothX2, opacity: smoothOpacityText, scale: smoothScale,position:'relative' }} >
-          <SectionTitle size={'clamp(20px, 5vw, 26px)'} text={'Nuestros Servicios'} />
-        </motion.div>
-
-        <motion.div  className='mainItems' layout='position'>
-          <CheckCircle />
-          <h3 className='secondText'>Venta de insumos</h3>
-        </motion.div>
-
-        <motion.div  className='mainItems' layout='position'>
-          <CheckCircle />
-          <h3 className='secondText'>Gestion de Comercio Exterior</h3>
-        </motion.div>
-        <motion.div className='mainItems' layout='position'>
-          <CheckCircle />
-          <h3 className='secondText'>Asesoramiento Profesional sin costo</h3>
-        </motion.div>
-      </motion.div>
-
-    
- </div>
- </motion.div>
-
-
+      </div>
+    </section>
   )
 }
 

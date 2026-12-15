@@ -1,63 +1,284 @@
-.categoriesMain{
-    margin-top: 25px;
-    display: flex;
-    flex-direction: column;
-    height: max-content;
+@import '../../../colors.css';
+
+/* Destacados: carrusel de categorías sobre el paisaje grabado */
+.featured {
+  position: relative;
+  width: 100%;
+  background-color: var(--cream);
+  color: var(--ink);
+  border-top: 1px solid rgba(16, 28, 21, 0.1);
+}
+
+.featuredInner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 120px) clamp(16px, 5vw, 80px) clamp(96px, 14vw, 200px);
+}
+
+.featuredHead {
+  max-width: 720px;
+  margin-bottom: clamp(28px, 3.5vw, 48px);
+}
+
+.featuredEyebrow {
+  color: var(--green-900);
+  margin-bottom: 14px;
+}
+
+.featuredTitle {
+  font-size: clamp(32px, 2.4vw + 1.2rem, 51px);
+  line-height: 1.05;
+}
+
+.featuredCarousel {
+  position: relative;
+}
+
+.featuredTrack {
+  --featured-gap: clamp(12px, 1.6vw, 24px);
+  display: flex;
+  gap: var(--featured-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0;
+  scrollbar-width: none;
+  list-style: none;
+  padding: 6px 2px 10px;
+  margin: -6px -2px 0;
+  border-radius: var(--radius-card);
+}
+
+.featuredTrack::-webkit-scrollbar {
+  display: none;
+}
+
+/* 4 visibles en desktop */
+.featuredSlide {
+  flex: 0 0 calc((100% - 3 * var(--featured-gap)) / 4);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.featuredCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: var(--radius-card);
+}
+
+.featuredMedia {
+  display: block;
+  aspect-ratio: 240 / 350;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background-color: var(--green-900);
+  box-shadow: 0 10px 24px rgba(16, 28, 21, 0.14);
+}
+
+.featuredImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.featuredCard:hover .featuredImage {
+  transform: scale(1.03);
+}
+
+.featuredName {
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+.featuredSkeleton {
+  aspect-ratio: 240 / 350;
+  border-radius: var(--radius-card);
+  background-color: rgba(16, 28, 21, 0.08);
+}
+
+.featuredTrackLoading {
+  overflow: hidden;
+}
+
+.featuredEmpty {
+  font-size: 16px;
+}
+
+.featuredEmpty .btn {
+  margin-top: 12px;
+}
+
+.featuredControls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.featuredArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink);
+  background-color: var(--cream);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.featuredArrow:hover:not(:disabled) {
+  background-color: var(--green-950);
+  color: var(--cream);
+}
+
+.featuredArrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.featuredFoot {
+  margin-top: 28px;
+}
+
+/* 2 visibles en mobile */
+@media (max-width: 720px) {
+  .featuredSlide {
+    flex-basis: calc((100% - var(--featured-gap)) / 2);
+  }
+
+  .featuredName {
+    font-size: 15px;
+  }
+}
+
+/* Bidones directamente sobre el crema, como en la referencia */
+.featuredInner {
+  padding-top: clamp(110px, 11vw, 170px);
+  padding-bottom: 56px;
+}
+
+.featuredMedia {
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  aspect-ratio: 3 / 4;
+}
+
+.featuredImage {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.featuredName {
+  text-align: center;
+}
+
+.featuredControls {
+  justify-content: center;
+}
+
+@media (min-width: 1000px) {
+  .featuredInner {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    column-gap: 40px;
     align-items: center;
-    padding: 20px;
-    justify-content: center;
+  }
+
+  .featuredHead {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .featuredInner > .featuredCarousel,
+  .featuredInner > .featuredTrack,
+  .featuredInner > .featuredEmpty {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    min-width: 0;
+  }
+
+  .featuredFoot {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
 }
 
-.categoriesContainer{
-    margin-top: 50px;
-    width: 80%;
-    display: flex;
-    height: max-content;
-    flex-direction: row;
-    flex-wrap: wrap; 
-    justify-content: center;
-    gap:clamp(25px,40px,45px);
+@media (max-width: 999px) {
+  .featuredHead {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .featuredFoot {
+    text-align: center;
+  }
 }
 
-.categorieCard {
-    display: flex;
-    max-width: calc(25%-20px);
-    height: 350px;
-    min-width: 240px; 
-    box-sizing: border-box; 
-    border-radius: 20px;
-    display: flex;
-    justify-content: space-between;
-    
+/* Paisaje grabado: franja arriba, como en la referencia */
+.featured::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(110px, 14vw, 210px);
+  background: url('/redesign/paisaje-grabado.webp') center 70% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+  pointer-events: none;
 }
 
-.categorieImage {
-    height: 350px;
-    max-width: 100%; 
+.featuredInner {
+  position: relative;
+  padding-top: clamp(96px, 9vw, 140px);
 }
 
-
-@media (max-width:592px){
-    .categoriesContainer{
-        width: 96%;
-    }
-    .categorieCard{
-        width: 150px;
-        min-width: 150px;
-        height: auto;
-    }
-    .categorieImage{
-        width: 100%;
-        height: auto;
-       min-width: 150px;
-    }
+/* Destacados: fondo grabado con el paisaje incluido */
+.featured {
+  background: var(--cream) url('/redesign/bg-destacados.webp') center bottom / cover no-repeat;
 }
 
-@media (max-width:390px){
-    .categoriesContainer{
-        width: 98%;
-        gap:10px;
-        justify-content: space-between;
-    }
-  
+.featured::before {
+  content: none;
+}
+
+.featuredInner {
+  padding-top: clamp(120px, 13vw, 200px);
+}
+
+/* Título con contraste: tinta plena y un halo crema que lo separa del grabado */
+.featuredTitle {
+  color: var(--ink);
+  text-shadow: 0 0 14px var(--cream), 0 0 28px var(--cream), 0 1px 0 var(--cream);
+}
+
+.featuredEyebrow {
+  color: var(--green-900);
+  font-weight: 700;
+  text-shadow: 0 0 10px var(--cream), 0 0 20px var(--cream);
+}
+
+/* Bidones sueltos, sin tarjeta: el multiply funde el blanco del JPG con el papel */
+.featuredMedia {
+  overflow: visible;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.featuredImage {
+  mix-blend-mode: multiply;
+  opacity: 1;
 }

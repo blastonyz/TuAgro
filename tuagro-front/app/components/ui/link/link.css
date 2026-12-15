@@ -1,43 +1,47 @@
 @import '../../../colors.css';
 
-.linkContainer {
-    background-color: var(--green);
-    width: max-content;
-    padding: 10px;
-    align-items: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 15px;
-    border: solid 2px white;
-    box-shadow: 0px 4px 7px rgba(0, 0, 0, 0.813);
-}
-
-.linkContainer:hover {
-    background-color: var(--yellow);
-    border: 2px solid black;
-}
-
+/* Botón píldora primario */
 .link {
-    width: max-content;
-    height: 100%;
-    align-items: center;
+    display: inline-flex;
+    max-width: 100%;
+    color: #fff;
     text-decoration: none;
-    color: var(--white);
-    font-family: 'Chelsea-Market';
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
 }
 
-.linkContainer:hover .link {
-    color: black;
+.linkContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 24px;
+    background-color: var(--green-600);
+    border: 1.5px solid rgba(243, 238, 226, 0.7);
+    border-radius: var(--radius-pill);
+    transition: background-color 0.2s ease;
+}
+
+.link:hover .linkContainer {
+    background-color: #23690f;
+}
+
+.linkText {
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
 }
 
 @media (max-width: 592px) {
     .linkContainer {
-        padding: 5px;
+        padding: 8px 18px;
     }
 
+    /* El tamaño llega inline desde SectionLink; en mobile se limita */
     .linkText {
-        font-size: 16px;
+        font-size: 16px !important;
     }
-
 }
