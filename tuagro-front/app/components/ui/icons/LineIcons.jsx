@@ -96,3 +96,19 @@ export const WhatsappIcon = ({ size = 20 }) => (
     <path d="M13.29 2.68A7.36 7.36 0 0 0 8 .5a7.44 7.44 0 0 0-6.41 11.15l-1 3.85 3.94-1a7.4 7.4 0 0 0 3.55.9H8a7.44 7.44 0 0 0 5.29-12.72zM8 14.12a6.12 6.12 0 0 1-3.15-.87l-.22-.13-2.34.61.62-2.28-.14-.23a6.18 6.18 0 0 1 9.6-7.65 6.12 6.12 0 0 1 1.81 4.37A6.19 6.19 0 0 1 8 14.12z" />
   </svg>
 );
+
+const icon = (paths) => function Icon({ size = 22 }) {
+  return <svg {...base(size)}>{paths}</svg>;
+};
+
+export const LeafIcon = icon(<><path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15Z" /><path d="M4 20c3-6 7-9 11-11" /></>);
+export const TruckIcon = icon(<><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8" /><circle cx="6" cy="17.5" r="1.8" /><circle cx="17" cy="17.5" r="1.8" /></>);
+export const HeadsetIcon = icon(<><path d="M4 14v-2a8 8 0 0 1 16 0v2" /><path d="M4 13h3v5H5a1 1 0 0 1-1-1zM20 13h-3v5h2a1 1 0 0 0 1-1z" /><path d="M18 18c0 2-2 3-5 3" /></>);
+export const FlaskIcon = icon(<><path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.4 2h11.2A1.5 1.5 0 0 0 19 19L14 9V3" /><path d="M7.5 15h9" /></>);
+export const SproutIcon = icon(<><path d="M12 21v-8" /><path d="M12 13c0-4-3-6-8-6 0 4 3 6 8 6ZM12 11c0-4 3-6 8-6 0 4-3 6-8 6Z" /></>);
+export const GearIcon = icon(<><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" /><circle cx="12" cy="12" r="7" /></>);
+
+export const GlobeIcon = icon(<><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></>);
+
+export const SearchIcon = icon(<><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>);
+export const SlidersIcon = icon(<><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></>);

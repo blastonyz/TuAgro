@@ -4,7 +4,9 @@
     display: flex;
     justify-content: center;
     background-color: var(--olive);
-    height:672px
+    min-height: 672px;
+    height: auto;
+    align-items: stretch;
 }
 
 
@@ -16,7 +18,8 @@
     height: max-content;
     text-align: center;
     align-items: center;
-    margin: 48px auto;
+    margin: 0 auto;
+    padding: clamp(24px, 4vw, 48px) 16px;
 }
 
 @media (max-width: 720px){
@@ -28,4 +31,13 @@
         margin: 45px auto;
     }
     
+}
+@media (max-width: 720px){
+    .registerMain{
+        min-height: 0;
+    }
+    .registerContainer{
+        width: 100%;
+        padding: 20px 12px 28px;
+    }
 }

@@ -17,8 +17,8 @@
   align-items: center;
   width: 100%;
   min-height: 600px;
-  background-color: var(--green-950);
-  color: var(--cream);
+  background-color: var(--cream);
+  color: var(--ink);
 }
 
 .adviceBg {
@@ -28,10 +28,10 @@
   height: 100lvh;
   z-index: -1;
   pointer-events: none;
-  background-color: var(--green-950);
-  /* Velo de --green-950 al 74 % para el contraste del texto */
+  background-color: var(--cream);
+  /* Velo claro: degradé de crema/blanco que aclara la foto; el texto va en tinta */
   background-image:
-    linear-gradient(rgba(8, 26, 17, 0.74), rgba(8, 26, 17, 0.74)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(243, 238, 226, 0.88) 40%, rgba(205, 213, 176, 0.88) 75%, rgba(150, 170, 120, 0.92) 100%),
     url('../../../../public/back-2-original.jpg');
   background-size: cover;
   background-position: center;
@@ -50,8 +50,7 @@
 }
 
 .adviceEyebrow {
-  /* Crema y no verde acento: sobre la foto el verde no llega a 4,5:1 */
-  color: var(--cream);
+  color: var(--green-900);
   margin-bottom: 18px;
 }
 
@@ -59,7 +58,7 @@
   max-width: 16ch;
   font-size: clamp(36px, 3.6vw + 1.2rem, 72px);
   line-height: 1;
-  color: var(--cream);
+  color: var(--ink);
 }
 
 .adviceText {
@@ -67,7 +66,7 @@
   margin-top: 22px;
   font-size: clamp(17px, 0.4vw + 15px, 20px);
   line-height: 1.55;
-  color: var(--cream);
+  color: var(--ink);
 }
 
 .adviceActions {
@@ -88,4 +87,18 @@
     align-items: stretch;
     width: 100%;
   }
+}
+
+/* Secundario sobre fondo claro */
+.adviceSection .btnSecondary {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.adviceSection .btnSecondary:hover {
+  background-color: rgba(16, 28, 21, 0.06);
+}
+
+.adviceSection :focus-visible {
+  outline-color: var(--green-900);
 }

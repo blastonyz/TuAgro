@@ -9,7 +9,7 @@ const FourthSection = () => {
       <div className="featuredInner">
         <header className="featuredHead">
           <p className="eyebrow featuredEyebrow">Destacados</p>
-          <h2 id="featured-title" className="featuredTitle">Explorá el catálogo por categoría</h2>
+          <h2 id="featured-title" className="featuredTitle">Productos recomendados</h2>
         </header>
 
         <CategorieCard />

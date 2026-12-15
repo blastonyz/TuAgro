@@ -95,7 +95,7 @@ const RegisterForm = () => {
       <div className="registerContainer">
 
         <FormContainer >
-          <SectionTitle text={'Registrate'} size={26} />
+          <SectionTitle text={'Registrate'} className="sectionTitleLight" />
           <CustomInputs
             onChange={handleChange}
             type={"text"}

@@ -202,7 +202,7 @@ const NavBar = () => {
               href={contact.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btnPrimary navMenuWhatsapp"
+              className="btn btnWhatsapp navMenuWhatsapp"
             >
               <WhatsappIcon size={20} />
               Consultá por WhatsApp
@@ -237,7 +237,7 @@ const NavBar = () => {
             href={contact.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btnPrimary navWhatsapp"
+            className="btn btnWhatsapp navWhatsapp"
             aria-label="Consultá por WhatsApp (se abre en una pestaña nueva)"
           >
             <WhatsappIcon size={20} />

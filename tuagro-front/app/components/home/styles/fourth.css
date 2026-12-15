@@ -5,10 +5,6 @@
   position: relative;
   width: 100%;
   background-color: var(--cream);
-  background-image: url('/redesign/paisaje-grabado.webp');
-  background-repeat: no-repeat;
-  background-position: center bottom;
-  background-size: max(100%, 900px) auto;
   color: var(--ink);
   border-top: 1px solid rgba(16, 28, 21, 0.1);
 }
@@ -163,4 +159,126 @@
   .featuredName {
     font-size: 15px;
   }
+}
+
+/* Bidones directamente sobre el crema, como en la referencia */
+.featuredInner {
+  padding-top: clamp(110px, 11vw, 170px);
+  padding-bottom: 56px;
+}
+
+.featuredMedia {
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  aspect-ratio: 3 / 4;
+}
+
+.featuredImage {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.featuredName {
+  text-align: center;
+}
+
+.featuredControls {
+  justify-content: center;
+}
+
+@media (min-width: 1000px) {
+  .featuredInner {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: center;
+  }
+
+  .featuredHead {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .featuredInner > .featuredCarousel,
+  .featuredInner > .featuredTrack,
+  .featuredInner > .featuredEmpty {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    min-width: 0;
+  }
+
+  .featuredFoot {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+}
+
+@media (max-width: 999px) {
+  .featuredHead {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .featuredFoot {
+    text-align: center;
+  }
+}
+
+/* Paisaje grabado: franja arriba, como en la referencia */
+.featured::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(110px, 14vw, 210px);
+  background: url('/redesign/paisaje-grabado.webp') center 70% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+  pointer-events: none;
+}
+
+.featuredInner {
+  position: relative;
+  padding-top: clamp(96px, 9vw, 140px);
+}
+
+/* Destacados: fondo grabado con el paisaje incluido */
+.featured {
+  background: var(--cream) url('/redesign/bg-destacados.webp') center bottom / cover no-repeat;
+}
+
+.featured::before {
+  content: none;
+}
+
+.featuredInner {
+  padding-top: clamp(120px, 13vw, 200px);
+}
+
+/* Título con contraste: tinta plena y un halo crema que lo separa del grabado */
+.featuredTitle {
+  color: var(--ink);
+  text-shadow: 0 0 14px var(--cream), 0 0 28px var(--cream), 0 1px 0 var(--cream);
+}
+
+.featuredEyebrow {
+  color: var(--green-900);
+  font-weight: 700;
+  text-shadow: 0 0 10px var(--cream), 0 0 20px var(--cream);
+}
+
+/* Bidones sueltos, sin tarjeta: el multiply funde el blanco del JPG con el papel */
+.featuredMedia {
+  overflow: visible;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.featuredImage {
+  mix-blend-mode: multiply;
+  opacity: 1;
 }

@@ -139,3 +139,26 @@
   }
 
 }
+
+.sliderImgContainer,
+.mainSlider .sliderImg {
+  width: clamp(130px, 15vw, 220px);
+}
+
+.mainSlider .sliderImg {
+  height: 260px;
+  margin: 0;
+}
+
+.mainSlider .Left {
+  left: 4px;
+}
+
+.mainSlider .Right {
+  right: 4px;
+}
+
+.sliderEmpty {
+  text-align: center;
+  padding: 40px 16px;
+}

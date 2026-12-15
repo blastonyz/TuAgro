@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useCategoriesContext } from '../context/CategoriesContext'
-import { ArrowRightIcon } from '../ui/icons/LineIcons'
+import { ArrowRightIcon, FlaskIcon, SproutIcon, GearIcon } from '../ui/icons/LineIcons'
 import './styles/lines.css'
 
 const normalize = (text = '') =>
@@ -11,7 +11,8 @@ const LINES = [
   {
     key: 'agroquimicos',
     title: 'Agroquímicos',
-    text: 'Herbicidas, insecticidas y coadyuvantes para tus cultivos.',
+    text: 'Protección y sanidad de tus cultivos',
+    Icon: FlaskIcon,
     image: '/redesign/cat-agroquimicos.webp',
     match: 'agroquim',
     /* A confirmar con el cliente: venta online de agroquímicos (condiciones de venta y director técnico) */
@@ -21,7 +22,8 @@ const LINES = [
   {
     key: 'fertilizantes',
     title: 'Fertilizantes',
-    text: 'Nutrición foliar y de suelo, y bioestimulantes.',
+    text: 'Nutrición para mayor rendimiento',
+    Icon: SproutIcon,
     image: '/redesign/cat-fertilizantes.webp',
     match: 'fertiliz',
     cta: 'Ver productos',
@@ -31,7 +33,8 @@ const LINES = [
     key: 'semillas',
     /* A confirmar con el cliente: "Semillas": si las vende; no vi la categoría en el código */
     title: 'Semillas',
-    text: 'Consultanos por variedades y disponibilidad.',
+    text: 'Genética y calidad para tu producción',
+    Icon: SproutIcon,
     image: '/redesign/cat-semillas.webp',
     // Mientras no exista la categoría, la tarjeta va a Contacto
     href: '/contacto',
@@ -41,7 +44,8 @@ const LINES = [
   {
     key: 'servicios',
     title: 'Servicios',
-    text: 'Asesoramiento técnico y gestión de comercio exterior.',
+    text: 'Asesoramiento, manejo y soluciones a medida',
+    Icon: GearIcon,
     image: '/redesign/cat-servicios.webp',
     href: '/#servicios',
     cta: 'Ver servicios',
@@ -63,10 +67,7 @@ const LinesSection = () => {
   return (
     <section className="lines" aria-labelledby="lines-title">
       <div className="linesInner">
-        <header className="linesHead">
-          <p className="eyebrow linesEyebrow">Nuestras líneas</p>
-          <h2 id="lines-title" className="linesTitle">Lo que tu campo necesita, en un solo lugar</h2>
-        </header>
+        <h2 id="lines-title" className="linesHead eyebrow">Nuestras líneas</h2>
 
         <ul className="linesGrid">
           {LINES.map((line) => (
@@ -76,13 +77,13 @@ const LinesSection = () => {
                   <img src={line.image} alt="" loading="lazy" decoding="async" className="lineImg" />
                 </span>
                 <div className="lineBody">
+                  <span className="lineIcon"><line.Icon size={22} /></span>
                   <h3 className="lineTitle">{line.title}</h3>
                   <span className="lineText">{line.text}</span>
-                  <span className="lineCta">
-                    {line.cta}
-                    <ArrowRightIcon size={16} />
-                  </span>
                 </div>
+                <span className="lineCta" title={line.cta}>
+                  <ArrowRightIcon size={16} />
+                </span>
               </Link>
             </li>
           ))}

@@ -2,7 +2,7 @@
 import './styles/second.css'
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'motion/react'
-import { CheckLineIcon } from '../ui/icons/LineIcons'
+import { BagIcon, HeadsetIcon, GlobeIcon, TruckIcon } from '../ui/icons/LineIcons'
 
 const SecondSection = () => {
   const reduceMotion = useReducedMotion()
@@ -39,7 +39,7 @@ const SecondSection = () => {
 
           <ul className='servicesList'>
             <motion.li className='servicesItem' {...reveal(0.05)}>
-              <span className='servicesIcon'><CheckLineIcon size={18} /></span>
+              <span className='servicesIcon servicesIcon--bag'><BagIcon size={26} /></span>
               <div>
                 <h3 className='servicesItemTitle'>Venta de insumos</h3>
                 <p className='servicesItemText'>Agroquímicos, fertilizantes y bioestimulantes para tu producción.</p>
@@ -47,7 +47,7 @@ const SecondSection = () => {
             </motion.li>
 
             <motion.li className='servicesItem' {...reveal(0.1)}>
-              <span className='servicesIcon'><CheckLineIcon size={18} /></span>
+              <span className='servicesIcon servicesIcon--headset'><HeadsetIcon size={26} /></span>
               <div>
                 {/* A confirmar con el cliente: "Asesoramiento técnico sin costo" ya está en el sitio; confirmar que sigue vigente */}
                 <h3 className='servicesItemTitle'>Asesoramiento técnico sin costo</h3>
@@ -56,7 +56,7 @@ const SecondSection = () => {
             </motion.li>
 
             <motion.li className='servicesItem' {...reveal(0.15)}>
-              <span className='servicesIcon'><CheckLineIcon size={18} /></span>
+              <span className='servicesIcon servicesIcon--globe'><GlobeIcon size={26} /></span>
               <div>
                 <h3 className='servicesItemTitle'>Gestión de comercio exterior</h3>
                 <p className='servicesItemText'>Compra y venta de insumos y granos, con la gestión de comercio exterior.</p>
@@ -64,7 +64,7 @@ const SecondSection = () => {
             </motion.li>
 
             <motion.li className='servicesItem' {...reveal(0.2)}>
-              <span className='servicesIcon'><CheckLineIcon size={18} /></span>
+              <span className='servicesIcon servicesIcon--truck'><TruckIcon size={26} /></span>
               <div>
                 {/* A confirmar con el cliente: "Entrega y logística regional": si entrega, y en qué zonas */}
                 <h3 className='servicesItemTitle'>Entrega y logística regional</h3>

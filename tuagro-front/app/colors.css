@@ -14,16 +14,16 @@
     --radius-pill: 999px;
     --nav-height: 76px;
 
-    /* Paleta anterior: se mantiene para pantallas que todavía la usan (admin, carrito, formularios).
-       El amarillo ya no se usa en títulos ni chips. */
-    --yellow: #F7CC0F;
-    --green2:  #04B404;
-    --green: #107c10;
-    --soft-green: rgba(194, 236, 17, 0.5);
-    --green-shadow: rgba(91, 255, 51, 0.75);
-    --gray: #7c7c7b;
+    /* Tokens heredados: apuntan a la paleta nueva para que las pantallas que todavía los usan
+       (admin, carrito, formularios, perfil) sigan la guía sin tocar cada archivo. */
+    --yellow: var(--green-400);
+    --green2: var(--green-600);
+    --green: var(--green-600);
+    --soft-green: rgba(16, 28, 21, 0.14);
+    --green-shadow: rgba(42, 127, 22, 0.35);
+    --gray: #6b7a70;
     --white: #FFFFFF;
-    --olive:  rgba(182, 215, 48, 0.35);
+    --olive: #fbf8f0;
 }
 
 @media (max-width: 919px) {

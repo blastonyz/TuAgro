@@ -8,18 +8,18 @@ const BloemenSection = () => {
     <section className="mainBloemen" aria-labelledby="bloemen-title">
       <div className='bloemenInner'>
         <header className='firstTitleContainer'>
-          <div>
-            <p className='eyebrow bloemenEyebrow'>Fertilizantes</p>
-            <h2 id="bloemen-title" className='firstTitle'>Línea Bloemen</h2>
-          </div>
-          <img src="/logobloemen-1.svg" alt="Bloemen" className='bloemenLogo' width={200} height={55} />
+          <p className='eyebrow bloemenEyebrow'>Fertilizantes</p>
+          <img src="/logobloemen-blanco.svg" alt="Bloemen" className='bloemenLogo' width={200} height={55} />
+          <h2 id="bloemen-title" className='firstTitle'>Nutrición para una tierra más productiva</h2>
         </header>
 
-        <BloemenSlider />
+        <div className='bloemenSliderBox'>
+          <BloemenSlider />
+        </div>
 
         <div className='seeProductsBtn'>
-          <Link href='/productos' className='btn btnPrimary'>
-            Ver productos
+          <Link href='/productos/Fertilizantes' className='bloemenLink'>
+            Explorar la línea
             <ArrowRightIcon size={18} />
           </Link>
         </div>

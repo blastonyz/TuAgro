@@ -5,6 +5,8 @@ import { CartProvider } from "./components/context/CartContext";
 import { CategoriesProvider } from "./components/context/CategoriesContext";
 import { AuthProvider } from "./components/context/AuthContext";
 import Footer from "./components/footer/Footer";
+import { WhatsappIcon } from "./components/ui/icons/LineIcons";
+import { contact } from "./components/links/links";
 
 // Fuentes OFL servidas desde el repo (licencias en app/fonts/*/OFL.txt)
 const dmSerifDisplay = localFont({
@@ -53,6 +55,15 @@ export default function RootLayout({ children }) {
                 {children}
               </div>
               <Footer />
+              <a
+                href={contact.whatsappHref}
+                className="waFloat"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Escribinos por WhatsApp"
+              >
+                <WhatsappIcon size={30} />
+              </a>
             </CartProvider>
           </AuthProvider>
         </CategoriesProvider>

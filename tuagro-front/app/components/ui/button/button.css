@@ -29,3 +29,8 @@
     font-weight: 600;
     font-size: 16px;
 }
+
+/* Dentro de las tarjetas de formulario el botón ocupa el mismo ancho que los campos */
+.formContainer .formButton{
+    width: min(280px, 100%);
+}

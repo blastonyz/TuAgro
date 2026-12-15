@@ -1,14 +1,11 @@
 'use client'
-import './counter.css'
+import './addcart.css'
 import { useAuthContext } from '../context/AuthContext'
 import { useCartContext } from '../context/CartContext'
 import { useState } from "react"
 import RegisterModal from '@/app/producto/(..)auth/register/page'
-import Counter from './Counter'
-import Button from '../ui/button/Button'
 import AddModal from '../ui/add-modal/AddModal'
-
-
+import { BagIcon } from '../ui/icons/LineIcons'
 
 const AddCart = ({ item }) => {
     const { user } = useAuthContext()
@@ -16,14 +13,11 @@ const AddCart = ({ item }) => {
 
     const [quantity, setQuantity] = useState(1)
     const [addMessage, setAddMessage] = useState(false)
-    const [showModal, setShowModal] = useState(false);
-
+    const [showModal, setShowModal] = useState(false)
 
     const addHandler = () => {
-        console.log('user: ', user);
-
         if (!user.email || user.email == '') {
-            setShowModal(true);
+            setShowModal(true)
         } else {
             addToCart({ ...item, quantity })
             setAddMessage(!addMessage)
@@ -35,18 +29,17 @@ const AddCart = ({ item }) => {
             {showModal && <RegisterModal onClose={() => setShowModal(false)} />}
             {addMessage ? <AddModal onCloseModal={setAddMessage} addMessage={addMessage} setAddMessage={setAddMessage} /> : null}
 
-            <div className="counterContainer">
-
-                <div className='quantityMain'>
-                    <Counter onQuantityChange={setQuantity} />
+            <div className="buyRow">
+                <div className="qtyStepper" role="group" aria-label="Cantidad">
+                    <button type="button" onClick={() => setQuantity((q) => Math.max(1, q - 1))} aria-label="Restar uno" disabled={quantity <= 1}>−</button>
+                    <output aria-live="polite">{quantity}</output>
+                    <button type="button" onClick={() => setQuantity((q) => q + 1)} aria-label="Sumar uno">+</button>
                 </div>
-
-                <div className='addCont'>
-                    <Button onClick={addHandler} text={'Agregar'} />
-                </div>
-                {showModal && <RegisterModal onClose={() => setShowModal(false)} />}
+                <button type="button" className="btn btnPrimary addCartBtn" onClick={addHandler}>
+                    <BagIcon size={20} />
+                    Agregar al carrito
+                </button>
             </div>
-
         </>
     )
 }

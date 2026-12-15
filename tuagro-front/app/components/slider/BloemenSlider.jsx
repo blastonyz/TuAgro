@@ -11,6 +11,7 @@ const BloemenSlider = ({ time = 3000, category = 'Fertilizantes' }) => {
   const [direction, setDirection] = useState(1);
   const [products, setProducts] = useState([]);
   const [images, setImages] = useState([]);
+  const [failed, setFailed] = useState(false);
   const isFirstRender = useRef(true);
 
   useEffect(() => {
@@ -30,7 +31,8 @@ const BloemenSlider = ({ time = 3000, category = 'Fertilizantes' }) => {
       
 
       } catch (error) {
-        console.error("Error fetching products:", error);
+        console.warn("No se pudieron cargar los productos:", error.message);
+        setFailed(true);
       }
     };
     fetchProducts();
@@ -73,6 +75,10 @@ useEffect(() => {
   }, []);
 
   // Índices laterales
+  if (failed) {
+    return <p className="sliderEmpty">No pudimos cargar los productos.</p>
+  }
+
   if (images.length === 0) {
     return (
       <div >

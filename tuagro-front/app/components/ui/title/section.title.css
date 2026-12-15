@@ -1,23 +1,37 @@
 @import '../../../colors.css';
 
-/* Chip de título: crema con texto tinta (el amarillo ya no se usa en títulos ni chips) */
-.titleContainer{
-    width: max-content;
-    max-width: 100%;
-    padding: 12px 24px;
-    background-color: var(--cream);
+/* Título de página: serif grande, centrado, con una regla verde corta debajo */
+.titleContainer {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    padding: clamp(8px, 2vw, 20px) 0 clamp(8px, 1.5vw, 16px);
     text-align: center;
-    border-radius: var(--radius-pill);
-    border: 1px solid rgba(16, 28, 21, 0.16);
-    box-shadow: 0 6px 18px rgba(16, 28, 21, 0.12);
 }
 
-.sectionTitle{
+.titleContainer::after {
+    content: '';
+    width: 64px;
+    height: 3px;
+    margin-top: 14px;
+    border-radius: 3px;
+    background-color: var(--green-600);
+}
+
+.sectionTitle {
     color: var(--ink);
-    background-color: transparent;
     font-family: var(--font-display);
     font-weight: 400;
-    line-height: 1.1;
+    font-size: clamp(34px, 2.6vw + 1.2rem, 56px);
+    line-height: 1.05;
+    text-wrap: balance;
     overflow-wrap: anywhere;
+}
+
+/* Variante clara, para títulos sobre la tarjeta verde de los formularios */
+.titleContainer .sectionTitle.sectionTitleLight {
+    color: #fff;
+    font-size: clamp(24px, 1vw + 1.1rem, 30px);
 }

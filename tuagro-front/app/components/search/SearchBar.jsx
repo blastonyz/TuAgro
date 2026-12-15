@@ -1,10 +1,10 @@
 'use client'
 import './searchbar.css'
 import { useState } from "react"
-import CustomInputs from "../ui/form/CustomInputs"
+import { SearchIcon, ArrowRightIcon } from "../ui/icons/LineIcons"
 
-
-const SearchBar = ({ onSearch }) => {
+// Búsqueda en vivo por título, marca o categoría; el botón "Buscar" confirma con Enter o click.
+const SearchBar = ({ onSearch, placeholder = 'Buscar producto o marca…' }) => {
   const [searchTerm, setSearchTerm] = useState('')
 
   const handleChange = (e) => {
@@ -13,16 +13,29 @@ const SearchBar = ({ onSearch }) => {
     onSearch(value)
   }
 
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    onSearch(searchTerm)
+  }
+
   return (
-    <div className="search-bar-container">
-      <span className="search-icon">🔍</span>
-      <CustomInputs
-        type="text"
-        placeholder="Buscar producto..."
+    <form className="searchBar" role="search" onSubmit={handleSubmit}>
+      <label className="srOnly" htmlFor="product-search">Buscar productos</label>
+      <SearchIcon size={22} />
+      <input
+        id="product-search"
+        type="search"
+        className="searchInput"
+        placeholder={placeholder}
         value={searchTerm}
         onChange={handleChange}
+        autoComplete="off"
       />
-    </div>
+      <button type="submit" className="searchSubmit">
+        <span>Buscar</span>
+        <ArrowRightIcon size={18} />
+      </button>
+    </form>
   )
 }
 

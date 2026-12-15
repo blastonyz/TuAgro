@@ -179,3 +179,45 @@ img, svg, video {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Botón de WhatsApp: píldora verde oscura con borde verde vivo, ícono + texto */
+.btnWhatsapp {
+  background: linear-gradient(180deg, #1c5a12, #123d0c);
+  color: #fff;
+  border-color: var(--green-400);
+  box-shadow: 0 0 14px rgba(108, 207, 43, 0.25);
+}
+
+.btnWhatsapp:hover {
+  box-shadow: 0 0 22px rgba(108, 207, 43, 0.6);
+}
+
+/* Botón flotante de WhatsApp en todas las páginas */
+.waFloat {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--green-600), var(--green-900));
+  border: 2px solid var(--green-400);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(8, 26, 17, 0.35), 0 0 18px rgba(108, 207, 43, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.waFloat:hover { transform: scale(1.08); }
+.waFloat:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 592px) {
+  .waFloat { width: 54px; height: 54px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waFloat { transition: none; }
+}
