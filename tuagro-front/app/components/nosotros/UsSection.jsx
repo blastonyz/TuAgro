@@ -3,7 +3,7 @@ import './us.section.css'
 import AnimatedProgress from './AnimatedProgress'
 import CheckCircle from '../ui/check-circle/CheckCircle'
 import { colors } from '../ui/colors'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 
 
 const fadeIn = {

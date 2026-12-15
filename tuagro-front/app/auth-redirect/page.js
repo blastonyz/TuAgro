@@ -1,25 +1,28 @@
 'use client'
 
 import { useEffect } from 'react'
-import { useRouter, useSearchParams} from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useAuthContext } from '../components/context/AuthContext'
 
-export default function OAuthCallback({params}) {
- const router = useRouter()
-  const { verifyUser } = useAuthContext()
+export default function OAuthCallback() {
+  const router = useRouter()
   const searchParams = useSearchParams()
-
-  const tokenWithPrefix = searchParams.get('token')
+  const { verifyUser } = useAuthContext()
 
   useEffect(() => {
-    if (tokenWithPrefix) {
-      document.cookie = `authToken=${tokenWithPrefix}; path=/; max-age=${60 * 60 * 24 * 7}; secure; samesite=lax`
+    const token = searchParams.get("token")
 
+    if (token) {
+      
+      localStorage.setItem("authToken", token)
       verifyUser().then(() => {
-        router.push('/')
+        router.replace("/") // redirige al home
       })
+    } else {
+      
+      router.replace("/auth/login")
     }
-  }, [tokenWithPrefix])
+  }, [searchParams, router, verifyUser])
 
   return <div>Redirigiendo...</div>
 }

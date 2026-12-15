@@ -4,11 +4,11 @@ import Image from 'next/image'
 const FormContainer = ({children}) => {
   return (
     <div className="formContainer">
-        <Image 
-        src="/main-logoNew.png" 
-        alt="tuagro logo" 
-        width={250}
-        height={80}
+        <Image
+        src="/logo-tu-agro-blanco.webp"
+        alt="TuAgro"
+        width={190}
+        height={60}
         className='mainLogo'
         />
         <form className="genericForm">

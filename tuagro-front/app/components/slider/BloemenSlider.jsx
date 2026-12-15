@@ -11,6 +11,7 @@ const BloemenSlider = ({ time = 3000, category = 'Fertilizantes' }) => {
   const [direction, setDirection] = useState(1);
   const [products, setProducts] = useState([]);
   const [images, setImages] = useState([]);
+  const [failed, setFailed] = useState(false);
   const isFirstRender = useRef(true);
 
   useEffect(() => {
@@ -27,11 +28,11 @@ const BloemenSlider = ({ time = 3000, category = 'Fertilizantes' }) => {
 
         setProducts(data);
         setImages(validImages);
-        console.log('Fetched products for slider:', data);
-        console.log('Valid images for slider:', validImages);
+      
 
       } catch (error) {
-        console.error("Error fetching products:", error);
+        console.warn("No se pudieron cargar los productos:", error.message);
+        setFailed(true);
       }
     };
     fetchProducts();
@@ -74,6 +75,10 @@ useEffect(() => {
   }, []);
 
   // Índices laterales
+  if (failed) {
+    return <p className="sliderEmpty">No pudimos cargar los productos.</p>
+  }
+
   if (images.length === 0) {
     return (
       <div >
@@ -90,6 +95,8 @@ useEffect(() => {
       className="mainSlider"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
+      onFocus={() => setHovering(true)}
+      onBlur={() => setHovering(false)}
     >
       <div className="sliderTrack">
 
@@ -97,6 +104,7 @@ useEffect(() => {
         <motion.img
           key={`left-${leftIndex}-${direction}`}
           src={images[leftIndex]}
+          alt=""
           className="sliderImg sideImg leftImg"
           initial={{ opacity: 0.1, x: 0, y: 0, scale: 0.8 }}
           animate={{
@@ -130,7 +138,7 @@ useEffect(() => {
             className="sliderImgContainer centerImg"
           >
             <Link href={`/producto/${currentProduct?._id}`}>
-              <img src={images[index]} alt="Producto" className="sliderImg" />
+              <img src={images[index]} alt={currentProduct?.title || "Producto"} className="sliderImg" />
             </Link>
           </motion.div>
         </AnimatePresence>
@@ -140,6 +148,7 @@ useEffect(() => {
         <motion.img
           key={`right-${rightIndex}-${direction}`}
           src={images[rightIndex]}
+          alt=""
           className="sliderImg sideImg rightImg"
           initial={{ opacity: 0.1, x: 0, y: 0, scale: 0.8 }}
           animate={{
@@ -152,8 +161,8 @@ useEffect(() => {
       </div>
 
       {/* Botones */}
-      <button onClick={prev} className="sliderButton Left"><p className="btnText">{'<'}</p></button>
-      <button onClick={next} className="sliderButton Right"><p className="btnText">{'>'}</p></button>
+      <button type="button" onClick={prev} className="sliderButton Left" aria-label="Producto anterior"><span className="btnText" aria-hidden="true">{'<'}</span></button>
+      <button type="button" onClick={next} className="sliderButton Right" aria-label="Producto siguiente"><span className="btnText" aria-hidden="true">{'>'}</span></button>
     </div>
   );
 };

@@ -1,87 +1,35 @@
 @import '../../colors.css';
 
-.headerContainer{
+.siteHeader {
     position: sticky;
     top: 0;
-    z-index: 1000; 
-    background-color: var(--green);
-    box-shadow: 0px 4px 7px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
     width: 100%;
+    /* Vidrio esmerilado: el fondo y el blur van en ::before, no en el header. */
+    background-color: transparent;
+    color: var(--cream);
+    border-bottom: 1px solid rgba(243, 238, 226, 0.12);
 }
 
-.mainHeader{
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    height: max-content;
-    min-height: 55px;
-    justify-content: space-between;
-    padding-left: 150px;
-    padding-right: 100px;
+/*
+  Si el header llevara backdrop-filter, sería el contenedor de los position: fixed
+  de adentro (el menú mobile) y el menú quedaría recortado a la barra.
+  Por eso el vidrio vive en un pseudo-elemento detrás del contenido.
+*/
+.siteHeader::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* Vidrio con tinte verde oscuro (--green-900 / --green-950) */
+    background: linear-gradient(180deg, rgba(16, 45, 31, 0.86), rgba(8, 26, 17, 0.8));
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    box-shadow: inset 0 -1px 0 rgba(243, 238, 226, 0.06);
 }
 
-
-.contactPhone{
-    display: flex;
-    font-size: 14px;
-    align-items: center;
-    text-decoration-line: none;
-}
-
-.contacts{
-    color: var(--white);
-}
-
-.contactMail{
-    display: flex;
-    flex-direction: row;
-    color: var(--white);
-    align-items: center;
-    padding-bottom: 2px;
-    width: max-content;
-}
-
-.mailIcon{
-    padding-top: 5px;
-}
-
-.socialsContainer{
-    align-items: center;
-    width: 150px;
-    display: flex;
-    justify-content: space-around;
-    padding-bottom: 5px ;
-}
-
-
-  @media (max-width:1024px){
-   .mainHeader{
-    padding-left: 75px;
-    padding-right: 25px;
-   }
-  }
-
-@media  (max-width: 720px) {
-    .mainHeader{
-        padding-left: 50px;
-    }
- 
-    .mail{
-        display: none !important;
-    }
-    .contacts{
-        margin: auto;
-        padding:0px 0px ;
-    }
-   
-}
-
-@media  (max-width: 592px) {
-    .mainHeader{
-        padding-left: 25px;
-    }
-    .socialsContainer{
-        width: 100px;
-        justify-content: space-between;
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .siteHeader::before {
+        background-color: var(--green-950);
     }
 }

@@ -1,147 +1,130 @@
 @import '../../colors.css';
 
 .mainFooter{
+    position: relative;
+    z-index: 1;
     width: 100%;
-    height:auto;
-     background-color: rgb(8, 82, 4);
-     z-index: 1;
-     position: relative;
+    background-color: var(--green-950);
+    color: var(--cream);
 }
 
-.filter{
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 311px;
-  background-image: url('../../../public/bg-3.png');
-  background-size: 80%;
-  background-position: bottom;
-  background-repeat: no-repeat;
-  opacity: 0.5 ;
-  filter: brightness(0.6);
-  z-index: 0;
+.footerInner{
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(56px, 7vw, 96px) clamp(16px, 5vw, 80px) 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 40px clamp(24px, 4vw, 64px);
 }
 
-.footerSection{
-  position: relative;
-  width: 100%;
-  height: 311px;
-  z-index: 1;
-  display: flex;
-  justify-content: space-evenly;
+.footerBrand{
+    min-width: 0;
 }
 
-.logoSection{
+.footerLogo{
+    display: block;
+    width: 160px;
+    height: auto;
+}
+
+.footerTagline{
+    max-width: 36ch;
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: rgba(243, 238, 226, 0.85);
+}
+
+.footerSocials{
     display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
+    gap: 10px;
+    margin-top: 22px;
 }
 
-.logoImage{
-    width: 190px;
-    height: 60px;
+.footerSocial{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(243, 238, 226, 0.3);
+    color: var(--cream);
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.iconsSection{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    margin-top: 25px;
+.footerSocial:hover{
+    background-color: var(--cream);
+    color: var(--green-950);
 }
 
-.iconBg{
-    background-color: var(--yellow);
-    border-radius: 50% ;
-    padding: 4px;
-    border: solid 2px var(--green);
-    width: max-content;
+.footerCol{
+    min-width: 0;
 }
 
-.contactSection{
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    width: max-content;
+.footerTitle{
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--green-400);
 }
 
-.contactsFootTitle{
-    font-family: 'Chelsea-Market';
+.footerList{
+    list-style: none;
+    margin-top: 16px;
+    display: grid;
+    gap: 4px;
 }
 
-.contactDetails{
-    display: flex;
-    flex-direction: column;
-    height: 110px;
-    justify-content: space-between;
-    width: max-content;
+.footerLink{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    max-width: 100%;
+    color: var(--cream);
+    font-size: 15px;
+    text-decoration: none;
 }
 
-.mailIconFoot{
-    display: flex;
+.footerLink:hover{
+    text-decoration: underline;
+    text-decoration-color: var(--green-400);
+    text-underline-offset: 4px;
 }
 
-.contactPhoneFoot{
-    display: flex;
-     font-size: 1.5rem;
-    color: aliceblue;
+.footerContact svg{
+    flex-shrink: 0;
+    color: var(--green-400);
 }
 
-.contactsFootTitle{
-    font-size: 24px;
-    color: aliceblue;
+.footerMail{
+    overflow-wrap: anywhere;
 }
 
-.contactsFoot{
-    font-size: 1.5rem;
-    color: aliceblue;
+.footerBottom{
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px clamp(16px, 5vw, 80px) 28px;
+    border-top: 1px solid rgba(243, 238, 226, 0.12);
+    font-size: 13px;
+    color: rgba(243, 238, 226, 0.75);
 }
 
+@media (max-width: 900px){
+    .footerInner{
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
 
-@media(max-width:1669px){
-    .filter{
-        background-size: 100%;
+    .footerBrand{
+        grid-column: 1 / -1;
     }
 }
 
-@media(max-width:720px){ 
-    .footerSection{
-        display: flex;
-        flex-direction: column;
-        height: max-content;
-    }
-
-    .logoSection{
-        display: flex;
-        flex-direction: row;
-        padding-top: 25px;
-    }
-
-    .iconsSection{
-        width: 150px;
-        align-items: first baseline;
-        margin-top: 0;
-    }
-    .filter{
-        background-size: 150%;
-    }
-
-    .contactSection{
-        width: 100%;
-        margin: 35px auto;
-        align-items: center;
-    }   
-
-    .contactsFootTitle{
-        margin: auto 0;
-    }
-
-    .contactDetails{
-        margin-top: 25px;    
-        justify-content: space-between;
-    }
-
-    .contactsFoot{
-        font-size: 1rem;
+@media (max-width: 520px){
+    .footerInner{
+        grid-template-columns: minmax(0, 1fr);
     }
 }
